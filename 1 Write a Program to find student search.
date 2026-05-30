@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+struct Student
+{
+    int roll;
+    string name;
+};
+
+void searchStudent(Student s[], int n, int rollNo)
+{
+    for (int i = 0; i < n; i++)
+    {
+        if (s[i].roll == rollNo)
+        {
+            cout << "\n--- Student Found ---\n";
+            cout << "Roll Number : " << s[i].roll << endl;
+            cout << "Name        : " << s[i].name << endl;
+            return;
+        }
+    }
+
+    cout << "\nStudent with Roll Number " << rollNo << " not found.\n";
+}
+
+int main()
+{
+    int n, rollNo;
+
+    cout << "Enter number of students: ";
+    cin >> n;
+
+    Student s[50];
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "\nEnter Roll Number: ";
+        cin >> s[i].roll;
+
+        cout << "Enter Name: ";
+        cin >> s[i].name;
+    }
+
+    cout << "\nEnter Roll Number to search: ";
+    cin >> rollNo;
+
+    searchStudent(s, n, rollNo);
+
+    return 0;
+}
